@@ -57,6 +57,13 @@
  * stays. Open items for nights the last shop covered come back as top-ups.
  * The shop lives in input_text.meals_shop (JSON), so every screen agrees.
  *
+ * v1.40: the ingredient type-ahead in Edit is the card's own list instead of
+ * the browser's. The browser's drop-down always opened below the field, on
+ * top of the wall panel's onscreen keyboard. The new one opens on whichever
+ * side has room and never over the onscreen keyboard (above the field when
+ * the keyboard is at the bottom). Tap a name to use it; on a real keyboard,
+ * ↑/↓ and Enter pick one and Esc closes it.
+ *
  * v1.39: every plus button is drawn as a small icon instead of the fullwidth
  * plus character, which the Raspberry Pi wall panel had no font for.
  *
