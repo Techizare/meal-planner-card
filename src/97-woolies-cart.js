@@ -127,7 +127,7 @@ class WooliesTrolleyCard extends MPBase {
       if (p === 0) return "";
       return `<div class="ln${p != null ? " pend" : ""}"><div class="nm"><b>${esc(capFirst(l.name))}</b>${l.brand ? `<span class="mut">${esc(l.brand)}</span>` : ""}</div>
         <div class="pr">${p != null ? "…" : money(l.cents)}${l.saved && p == null ? `<small>saved ${money(l.saved)}</small>` : ""}</div>
-        <div class="st"><button data-a="dec" data-v="${esc(l.variant)}" aria-label="One less ${esc(l.name)}">−</button><b>${fmtQ(l, q)}</b><button data-a="inc" data-v="${esc(l.variant)}" aria-label="One more ${esc(l.name)}">＋</button></div>
+        <div class="st"><button data-a="dec" data-v="${esc(l.variant)}" aria-label="One less ${esc(l.name)}">−</button><b>${fmtQ(l, q)}</b><button data-a="inc" data-v="${esc(l.variant)}" aria-label="One more ${esc(l.name)}">${PLUS}</button></div>
         <button class="rm" data-a="rm" data-v="${esc(l.variant)}" aria-label="Remove ${esc(l.name)}">✕</button></div>`;
     };
     const shown = lines.filter((l) => this._pend[l.variant] !== 0);

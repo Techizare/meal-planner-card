@@ -42,7 +42,7 @@ class ShoppingListCard extends MPBase {
     this.shadowRoot.innerHTML = `<style>${SL_STYLE}</style><ha-card>
       <div id="top"></div>
       <div class="qa"><input class="i" id="add" placeholder="Add an item, e.g. 2 kg potatoes" enterkeyhint="done" autocomplete="off">
-        <button class="btn pri" data-a="add" aria-label="Add">＋</button></div>
+        <button class="btn pri" data-a="add" aria-label="Add">${PLUS}</button></div>
       <div class="qkw">${this._rowHtml("qk", "", "qk", "qk")}</div>
       <div id="list"></div></ha-card>`;
     const card = this.shadowRoot.querySelector("ha-card");
@@ -103,7 +103,7 @@ class ShoppingListCard extends MPBase {
     const nts = top.querySelector(".nts"); if (nts) nts.addEventListener("scroll", () => this._edges(nts), { passive: true });
     const have = new Set(all.map((s) => normName(s.name)));
     const quick = this._staples ? this._staples.map((x) => x.name) : this._cfg.quick_add;
-    qk.innerHTML = quick.map((q) => `<span class="chip${have.has(normName(q)) ? " got" : ""}" data-a="qk" data-n="${esc(q)}">${have.has(normName(q)) ? "✓" : "＋"} ${esc(q)}</span>`).join("")
+    qk.innerHTML = quick.map((q) => `<span class="chip${have.has(normName(q)) ? " got" : ""}" data-a="qk" data-n="${esc(q)}">${have.has(normName(q)) ? "✓" : PLUS} ${esc(q)}</span>`).join("")
       + (this._stf ? `<span class="chip ed" data-a="qkedit" aria-label="Edit quick-add items">✎ Edit</span>` : "");
 
     if (!all.length && !done.length) { list.innerHTML = `<div class="empty"><div class="e">🛒</div><p>The list is empty. Plan a meal or add something above.</p></div>`; this._resize(); return; }
@@ -185,10 +185,10 @@ class ShoppingListCard extends MPBase {
     const lastShop = sh.l && ISO.test(sh.l) ? `Last shop ${((w) => w === "Today" ? "today" : w === "Last night" ? "yesterday" : /ago$/.test(w) ? w : "on " + longDay(sh.l))(nightWord(sh.l))}${cov ? `, got ✓ ${nightWord(cov.f)}${cov.f === cov.u ? "" : " – " + nightWord(cov.u)}` : ""}. ` : "";
     return `<div class="shp"><span class="t">🛒 <b>Next shop</b> · ${this._rngTxt()}</span><button class="btn sm pri" data-a="shopdone">✓ Done<span class="bt"> shopping</span></button></div>
       <div class="nts" aria-label="Days">${chips}</div>
-      <div class="nh mut">Today is ${longDay(t)}. ${lastShop}${days.length ? `Tap a day to stretch the shop to it (scroll for later days); tap its first day to leave that out.${pastN ? ` ⌛ Earlier nights still have things on the list: tap one to shop for it too.` : ""}${miss ? ` <b>＋</b> = ingredients not on the list yet.` : ""}` : ""}</div>`;
+      <div class="nh mut">Today is ${longDay(t)}. ${lastShop}${days.length ? `Tap a day to stretch the shop to it (scroll for later days); tap its first day to leave that out.${pastN ? ` ⌛ Earlier nights still have things on the list: tap one to shop for it too.` : ""}${miss ? ` <b>${PLUS}</b> = ingredients not on the list yet.` : ""}` : ""}</div>`;
   }
   _nightChip(n, past, on, got, lbl) {
-    return `<span class="chip${past ? " past" : ""}${n.meals.length ? "" : " none"}${n.miss.length ? " miss" : ""}${on ? " on" : ""}${got ? " got" : ""}" data-a="night" aria-pressed="${on}" data-d="${n.d}" title="${esc(n.meals.join(", "))}">${got ? "✓ " : ""}${n.meals.map((m) => this._emojiFor(m)).join("")} ${lbl}${n.miss.length ? `<b class="mi">＋</b>` : ""}</span>`;
+    return `<span class="chip${past ? " past" : ""}${n.meals.length ? "" : " none"}${n.miss.length ? " miss" : ""}${on ? " on" : ""}${got ? " got" : ""}" data-a="night" aria-pressed="${on}" data-d="${n.d}" title="${esc(n.meals.join(", "))}">${got ? "✓ " : ""}${n.meals.map((m) => this._emojiFor(m)).join("")} ${lbl}${n.miss.length ? `<b class="mi">${PLUS}</b>` : ""}</span>`;
   }
 
   // Tapping a night: outside the shop stretches it to there, inside sets the end, the first night trims it off. Gone nights toggle for Take off.
@@ -240,10 +240,10 @@ class ShoppingListCard extends MPBase {
     const ns = this._nights((this._items || []).filter((s) => !s.done)).filter((x) => sel.has(x.d) && x.d >= t);
     const miss = ns.flatMap((n) => n.miss), nMiss = miss.reduce((a, x) => a + x.ings.length, 0);
     if (!miss.length && !past.length) return "";
-    const missTxt = miss.length ? `＋ Not on the list yet: ${miss.map((x) => `${esc(x.m.emoji || "🍽️")} ${esc(x.m.name)} (${x.ings.length})`).join(", ")}.` : "";
+    const missTxt = miss.length ? `${PLUS} Not on the list yet: ${miss.map((x) => `${esc(x.m.emoji || "🍽️")} ${esc(x.m.name)} (${x.ings.length})`).join(", ")}.` : "";
     const pastTxt = past.length ? `⌛ ${past.map((d) => dayNum(d) + " " + monShort(d)).join(", ")} ${past.length === 1 ? "has" : "have"} been and gone. Got ${past.length === 1 ? "it" : "them"} already? Take ${past.length === 1 ? "it" : "them"} off the list.` : "";
     return `<div class="nf${miss.length ? "" : " past"}"><span class="t">${[missTxt, pastTxt].filter(Boolean).join("<br>")}</span>
-      ${miss.length ? `<button class="btn sm pri" data-a="nfill">＋ Add ${nMiss} ingredient${nMiss === 1 ? "" : "s"}</button>` : ""}${past.length ? `<button class="btn sm" data-a="ndrop">Take off</button>` : ""}</div>`;
+      ${miss.length ? `<button class="btn sm pri" data-a="nfill">${PLUS} Add ${nMiss} ingredient${nMiss === 1 ? "" : "s"}</button>` : ""}${past.length ? `<button class="btn sm" data-a="ndrop">Take off</button>` : ""}</div>`;
   }
 
   // Puts the missing ingredients of the selected nights' meals on the list, one share per meal and night.
@@ -327,11 +327,11 @@ class ShoppingListCard extends MPBase {
         <button class="ck${st === 1 ? " on" : ""}" data-a="phave" data-k="${k}" aria-label="${st === 1 ? "Not sure I have" : "Have"} ${esc(p.name)}" ${st === 2 ? "disabled" : ""}>${st === 1 ? "✓" : ""}</button>
         <div class="tx" data-a="pedit" data-k="${k}"><div class="nm">${esc(p.name)}</div><div class="sb">${days}</div></div>
         <span class="qt">${esc(sumQty(p.for.map((f) => f.qty)))}</span>
-        ${st === 2 ? `<span class="chip">${where(p) === "trolley" ? "🛒 In the trolley" : "On the list"}</span>` : `<button class="btn sm" data-a="padd" data-k="${k}">＋ List</button>`}</div>`;
+        ${st === 2 ? `<span class="chip">${where(p) === "trolley" ? "🛒 In the trolley" : "On the list"}</span>` : `<button class="btn sm" data-a="padd" data-k="${k}">${PLUS} List</button>`}</div>`;
     }).join("");
     return `<div class="grp pantry" style="--gc:#ee8455"><div class="gh" data-a="pfold" style="cursor:pointer"><span class="gi">🫙</span><span class="gn">Check the pantry</span>
       <span class="gc">${left ? left + " to check" : "All checked"} ${this._pOpen ? "▾" : "▸"}</span></div>
-      ${this._pOpen ? `<div class="phint mut">For ${this._sel.size ? "the next shop" : "meals planned from today"}. Tick what's in the cupboard; ＋ List adds what you need.</div>${rows}` : ""}</div>`;
+      ${this._pOpen ? `<div class="phint mut">For ${this._sel.size ? "the next shop" : "meals planned from today"}. Tick what's in the cupboard; ${PLUS} List adds what you need.</div>${rows}` : ""}</div>`;
   }
 
   _aisleOfIng(name) { const k = normName(name); for (const m of this._meals || []) for (const i of m.ingredients) if (normName(i.name) === k && i.aisle) return i.aisle; return ""; }
@@ -455,7 +455,7 @@ class ShoppingListCard extends MPBase {
       <h2>Quick-add items</h2>
       <p class="mut" style="margin:6px 0 12px;font-size:13px">One tap on the list adds these. Add the things you buy most weeks.</p>
       <div id="strows">${rows}</div>
-      <div class="sta"><input class="i" id="stnew" placeholder="e.g. Sourdough" enterkeyhint="done" autocomplete="off"><button class="btn pri" data-a="sadd">＋ Add</button></div>
+      <div class="sta"><input class="i" id="stnew" placeholder="e.g. Sourdough" enterkeyhint="done" autocomplete="off"><button class="btn pri" data-a="sadd">${PLUS} Add</button></div>
       </div>
       <div class="foot"><span class="sp"></span><button class="btn pri" data-a="close">Done</button></div>`;
     const add = async () => {
@@ -504,7 +504,7 @@ class ShoppingListCard extends MPBase {
     this._toast("Added " + name);
   }
 
-  // "We have it": off the list now. Its planned nights are remembered under have:, so the shop's ＋ and
+  // "We have it": off the list now. Its planned nights are remembered under have:, so the shop's + and
   // re-saving the meal don't bring it back; a line added by hand just goes.
   async _haveIt(s) {
     const keep = s.for.filter((f) => ISO.test(f.date));
@@ -626,7 +626,7 @@ class ShoppingListCard extends MPBase {
       ${this._stapleHtml(s0.name)}
       </div>
       <div class="foot"><button class="btn del" data-a="del">✕ Take off the list</button>
-        ${this._stf && !(this._staples || []).some((x) => normName(x.name) === normName(s.name)) ? `<button class="btn" data-a="staple">＋ Quick-add</button>` : ""}
+        ${this._stf && !(this._staples || []).some((x) => normName(x.name) === normName(s.name)) ? `<button class="btn" data-a="staple">${PLUS} Quick-add</button>` : ""}
         <span class="sp"></span><button class="btn" data-a="cancel">Cancel</button><button class="btn pri" data-a="save">Save</button></div>`;
     const ov = this._openSheet(html, async (a, b) => {
       if (a === "cancel") this._closeSheet();
