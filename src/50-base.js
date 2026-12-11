@@ -1,5 +1,9 @@
 // ---------- shared look ----------
 
+// The plus sign is drawn, not typed. The fullwidth "\uFF0B" used before v1.39 isn't in
+// the fonts Raspberry Pi OS ships, so the wall panel's Chromium drew empty boxes.
+const PLUS = `<svg class="i-plus" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 4h2.8v6.6H20v2.8h-6.6V20h-2.8v-6.6H4v-2.8h6.6z"/></svg>`;
+
 function thumb(m, cls) {
   const h = hash(m.name) % 360;
   const bg = `background:radial-gradient(120% 90% at 20% 15%, hsla(${h},90%,80%,.55), transparent 60%),linear-gradient(135deg, hsl(${h} 62% 58%), hsl(${(h + 38) % 360} 66% 44%))`;
@@ -12,6 +16,7 @@ const BASE = `
 * { box-sizing:border-box; }
 ha-card { display:block; padding:16px; overflow:hidden; color:var(--primary-text-color); font-size:15px; }
 button { font:inherit; color:inherit; }
+.i-plus { width:1em; height:1em; flex:none; vertical-align:-.125em; display:inline-block; }
 .hd { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
 .hd .t { font-size:20px; font-weight:700; letter-spacing:-.2px; }
 .hd .s { color:var(--secondary-text-color); font-size:13px; }

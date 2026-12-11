@@ -30,7 +30,7 @@
  * same thing (however they got there) into one, keeping both meals' amounts.
  * Pantry-aisle ingredients and ⭐ staples are no longer added when a meal is
  * planned. The shopping list shows them under "Check the pantry": tick what is
- * in the cupboard (remembered on that screen), or ＋ List to add what isn't.
+ * in the cupboard (remembered on that screen), or + List to add what isn't.
  *
  * v1.8: tap the Meal ideas heading to fold the library away or bring it back
  * (remembered on each screen).
@@ -42,7 +42,7 @@
  * v1.10: tap as many nights as you like (say Tonight to Sunday) to shop for
  * just those; tap a night again to drop it from the selection. Nights come
  * from the meal plan too, so a planned meal whose ingredients aren't on the
- * list yet (planned before its ingredients were typed in) shows with a ＋ and
+ * list yet (planned before its ingredients were typed in) shows with a + and
  * an Add button. Saving a planned meal's ingredients now updates the list.
  *
  * v1.11: the ticked nights decide what the list adds up to: quantities count
@@ -56,6 +56,9 @@
  * ticked items and records the range as the last shop; anything not ticked
  * stays. Open items for nights the last shop covered come back as top-ups.
  * The shop lives in input_text.meals_shop (JSON), so every screen agrees.
+ *
+ * v1.39: every plus button is drawn as a small icon instead of the fullwidth
+ * plus character, which the Raspberry Pi wall panel had no font for.
  *
  * v1.38: health estimates tuned after a review of every meal: veg mixes
  * (frozen veg, stir-fry veg) count as veg, creamy jar/tub sauces count as

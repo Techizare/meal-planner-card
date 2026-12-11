@@ -209,7 +209,7 @@ class MealPlannerCard extends MPBase {
       <div class="wk">${wk}</div>
       ${nFill ? `<button class="btn fillb fillb2" data-a="fill">✨ Fill my week · ${nFill} empty night${nFill === 1 ? "" : "s"}</button>` : ""}
       <div class="sec"><span class="l fold" data-a="ideas" role="button" aria-expanded="${!shut}">${shut ? "▸" : "▾"} Meal ideas</span><span class="chip" data-a="ideas" style="cursor:pointer">${this._meals.length}</span><span class="sp"></span>
-        ${shut ? "" : `<span class="hint">Drag one onto a night to plan it</span>`}<button class="btn sm" data-a="new">＋ New meal</button></div>
+        ${shut ? "" : `<span class="hint">Drag one onto a night to plan it</span>`}<button class="btn sm" data-a="new">${PLUS} New meal</button></div>
       ${shut ? `<div class="shut mut" data-a="ideas">Meal ideas are folded away. Tap to show all ${this._meals.length}.</div>` : `<div class="fl"><input class="i" id="q" placeholder="Search meals or ingredients" value="${esc(this._q)}">
         <div class="tgw">${this._rowHtml("tg", tags.map((x) => `<span class="chip${x === this._tag ? " on" : ""}" data-a="tag" data-t="${esc(x)}">${esc(x)}</span>`).join("")
           + (nNoi ? `<span class="chip noi${this._tag === NOI ? " on" : ""}" data-a="tag" data-t="${NOI}" title="Meals with no ingredients: planning them adds nothing to the shopping list">⚠️ No ingredients · ${nNoi}</span>` : ""), "tg")}</div></div>
@@ -231,7 +231,7 @@ class MealPlannerCard extends MPBase {
     const t = this._t || today();
     if (!this._meals.length) {
       el.innerHTML = `<div class="empty-lib"><div style="font-size:40px">🍽️</div><p>No meals saved yet.</p>
-        <button class="btn pri" data-a="new">＋ Add a meal</button> <button class="btn" data-a="seed">Load ${PLACEHOLDER_MEALS.length} example meals</button></div>`;
+        <button class="btn pri" data-a="new">${PLUS} Add a meal</button> <button class="btn" data-a="seed">Load ${PLACEHOLDER_MEALS.length} example meals</button></div>`;
       return;
     }
     const q = this._q.trim().toLowerCase();
@@ -246,7 +246,7 @@ class MealPlannerCard extends MPBase {
       const pin = next ? (next === t ? "Tonight" : daysBetween(ws, next) < 7 ? DOW[dowIdx(next)] : `${dayNum(next)} ${monShort(next)}`) : "";
       return `<div class="ml" data-a="open" data-uid="${esc(m.uid)}">${pin ? `<span class="pin">📅 ${pin}</span>` : ""}${popular(m, t) ? `<span class="pop" title="Popular in our house">🔥</span>` : ""}${thumb(m)}
         <div class="b"><div class="n">${esc(m.name)}</div><div class="m">${hpill(m)}${m.mins ? esc(m.mins) + " min · " : ""}${esc(ago(lastHad(m, t), t))}</div>${noIngs(m) ? `<div class="m noi">⚠️ No ingredients</div>` : ""}</div></div>`;
-    }).join("")}<div class="ml new" data-a="new"><span class="plus">＋</span><span>New meal</span></div></div>
+    }).join("")}<div class="ml new" data-a="new"><span class="plus">${PLUS}</span><span>New meal</span></div></div>
     ${list.length ? "" : `<p class="mut">No meals match.</p>`}`;
   }
 
@@ -327,7 +327,7 @@ class MealPlannerCard extends MPBase {
   }
 
   // One at a time, each starting from a fresh read of the list, so quick plans in a row can't add the same thing twice.
-  // force: a tap on ＋ in the meal sheet. It goes on even if this night's line was ticked or taken off as "we have it".
+  // force: a tap on + in the meal sheet. It goes on even if this night's line was ticked or taken off as "we have it".
   _addShare(m, d, ings, force) {
     const run = () => this._addShareNow(m, d, ings, force);
     this._shareQ = (this._shareQ || Promise.resolve()).then(run, run);
@@ -416,7 +416,7 @@ class MealPlannerCard extends MPBase {
           const a = this._aisle(i.aisle); const on = onList(i);
           return `<div class="ig"><span class="ai" style="background:${a.colour}26">${a.icon}</span><span class="q">${esc(i.qty)}</span>
             <span class="nm">${esc(i.name)}<small>${esc(i.aisle)}${i.frozen ? " · ❄️ defrost" : ""}${isPantry(i) ? " · check the pantry" : ""}${on ? " · on the list" : (() => { const o = others(i); return o.length ? " · on the list for " + esc(o.join(", ")) : haveIt(i) ? " · we have it" : ""; })()}</small></span>
-            ${this._sf ? `<button class="tgl${on ? " on" : ""}" data-a="ing" data-k="${k}" aria-label="${on ? "On the list" : "Add to list"}">${on ? "✓" : "＋"}</button>` : ""}</div>`;
+            ${this._sf ? `<button class="tgl${on ? " on" : ""}" data-a="ing" data-k="${k}" aria-label="${on ? "On the list" : "Add to list"}">${on ? "✓" : PLUS}</button>` : ""}</div>`;
         }).join("")}</div>` : `<div class="warn">⚠️ <b>No ingredients yet.</b> Planning this meal puts nothing on the shopping list until some are added.</div>
           ${suggestFor(m.name) ? `<button class="btn" data-a="suggest">💡 Suggest ingredients</button> ` : ""}<button class="btn" data-a="edit">✎ Add ingredients</button>`}
         ${m.notes ? `<h3>Notes</h3><div class="notes">${esc(m.notes)}</div>` : ""}
@@ -445,7 +445,7 @@ class MealPlannerCard extends MPBase {
         const i = mm.ingredients[Number(b.dataset.k)]; const on = onList(i);
         if (on) {
           // Untick takes off only this meal's share; other meals keep theirs.
-          // Remembered as "we have it", so the shop's ＋ doesn't offer it again for these nights.
+          // Remembered as "we have it", so the shop's + doesn't offer it again for these nights.
           const gone = on.for.filter((f) => f.meal === mm.name);
           on.for = on.for.filter((f) => f.meal !== mm.name);
           on.have = [...(on.have || []), ...gone.filter((f) => ISO.test(f.date))];
@@ -595,7 +595,7 @@ class MealPlannerCard extends MPBase {
       <h3>${cur.length ? "Add another" : "Pick a meal"}</h3>
       <div class="pick">${this._meals.filter((m) => !cur.includes(m)).sort((x, y) => lastHad(x, t).localeCompare(lastHad(y, t)) || x.name.localeCompare(y.name)).map((m) =>
         `<div class="ml" data-a="pick" data-uid="${esc(m.uid)}">${popular(m, t) ? `<span class="pop" title="Popular in our house">🔥</span>` : ""}${thumb(m)}<div class="b"><div class="n">${esc(m.name)}</div><div class="m">${hpill(m)}${esc(ago(lastHad(m, t), t))}</div>${noIngs(m) ? `<div class="m noi">⚠️ No ingredients</div>` : ""}</div></div>`).join("")}
-        <div class="ml new" data-a="new"><span class="plus">＋</span><span>New meal</span></div></div></div>`;
+        <div class="ml new" data-a="new"><span class="plus">${PLUS}</span><span>New meal</span></div></div></div>`;
     this._openSheet(html, async (a, b) => {
       if (a === "close") this._closeSheet();
       else if (a === "pick") { this._closeSheet(); await this._togglePlan(b.dataset.uid, d); }
@@ -851,7 +851,7 @@ class MealPlannerCard extends MPBase {
       <div class="erh"><span>Qty</span><span>Name</span><span class="ha">Aisle</span><span title="Pantry staple">⭐</span><span title="Needs defrosting">❄️</span><span></span></div>
       <datalist id="ingk">${knownOpts}</datalist>
       <div id="rows">${rows()}</div>
-      <button class="btn sm" data-a="addi">＋ Ingredient</button>
+      <button class="btn sm" data-a="addi">${PLUS} Ingredient</button>
       <span class="mut" style="font-size:12px;margin-left:8px">⭐ = pantry staple. Staples and anything in the Pantry aisle aren't added to the list; they show under Check the pantry. ❄️ = needs defrosting: you get a reminder the morning it's planned.</span>
       <label class="f">Notes</label><textarea class="i" data-f="m.notes" placeholder="Method, where the recipe lives…">${esc(m.notes)}</textarea>
       </div>
