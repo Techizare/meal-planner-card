@@ -21,7 +21,7 @@ Object.assign(ShoppingListCard.prototype, {
   },
   _cmpCell(s, shop, mt, lc, win) {
     const pick = `data-a="cpick" data-uid="${esc(s.uid)}" data-shop="${shop}"`;
-    if (!mt) return `<button class="cc none" ${pick}>＋ Choose</button>`;
+    if (!mt) return `<button class="cc none" ${pick}>${PLUS} Choose</button>`;
     if (mt.skip) return `<button class="cc none" ${pick}><span class="mut">Not buying here</span></button>`;
     const each = lc ? (lc.unit === "kg" ? `${lc.qty} kg × $${Number(mt.price).toFixed(2)}` : `${lc.qty} × $${Number(mt.price).toFixed(2)}`) : "";
     return `<button class="cc${win ? " win" : ""}${mt.guess ? " guess" : ""}${mt.missing ? " gone" : ""}" ${pick}>

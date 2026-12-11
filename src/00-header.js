@@ -30,7 +30,7 @@
  * same thing (however they got there) into one, keeping both meals' amounts.
  * Pantry-aisle ingredients and ⭐ staples are no longer added when a meal is
  * planned. The shopping list shows them under "Check the pantry": tick what is
- * in the cupboard (remembered on that screen), or ＋ List to add what isn't.
+ * in the cupboard (remembered on that screen), or + List to add what isn't.
  *
  * v1.8: tap the Meal ideas heading to fold the library away or bring it back
  * (remembered on each screen).
@@ -42,7 +42,7 @@
  * v1.10: tap as many nights as you like (say Tonight to Sunday) to shop for
  * just those; tap a night again to drop it from the selection. Nights come
  * from the meal plan too, so a planned meal whose ingredients aren't on the
- * list yet (planned before its ingredients were typed in) shows with a ＋ and
+ * list yet (planned before its ingredients were typed in) shows with a + and
  * an Add button. Saving a planned meal's ingredients now updates the list.
  *
  * v1.11: the ticked nights decide what the list adds up to: quantities count
@@ -57,12 +57,15 @@
  * stays. Open items for nights the last shop covered come back as top-ups.
  * The shop lives in input_text.meals_shop (JSON), so every screen agrees.
  *
- * v1.39: the ingredient type-ahead in Edit is the card's own list instead of
+ * v1.40: the ingredient type-ahead in Edit is the card's own list instead of
  * the browser's. The browser's drop-down always opened below the field, on
  * top of the wall panel's onscreen keyboard. The new one opens on whichever
  * side has room and never over the onscreen keyboard (above the field when
  * the keyboard is at the bottom). Tap a name to use it; on a real keyboard,
  * ↑/↓ and Enter pick one and Esc closes it.
+ *
+ * v1.39: every plus button is drawn as a small icon instead of the fullwidth
+ * plus character, which the Raspberry Pi wall panel had no font for.
  *
  * v1.38: health estimates tuned after a review of every meal: veg mixes
  * (frozen veg, stir-fry veg) count as veg, creamy jar/tub sauces count as
